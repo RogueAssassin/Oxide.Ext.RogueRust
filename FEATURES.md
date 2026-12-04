@@ -60,6 +60,7 @@ It runs on Oxide and on Carbon, through Carbon's Oxide compatibility. It doesn't
 - A missing SQLite library is reported at startup and in `roguerust.database` (4.4.79).
 - Memory and thread growth warnings compare the lowest readings of an early and a recent hour, so uncollected garbage is not reported as a leak (4.4.80).
 - Discord messages cannot ping `@everyone`, `@here` or roles (4.4.80).
+- Background data writes retry up to three times when another program briefly holds the file open, so a save is not lost (4.4.81).
 
 ## Running safely
 
