@@ -1,4 +1,4 @@
-# RogueRust 4.4.80 features
+# RogueRust 4.4.81 features
 
 RogueRust is a shared extension: on its own it adds console diagnostics and automatic updates, but no gameplay. The features below are services that RogueRust plugins use, so each plugin doesn't carry its own copy. For what each plugin does in game, see the [plugin catalogue](https://plugins.roguegaming.com.au).
 
