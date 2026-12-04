@@ -1,3 +1,10 @@
+## 4.4.81 — Latest Rust and Oxide, safer data writes
+
+- **References refreshed** from the 4 December Rust build (protocol 2637.291.1) and Oxide.Rust 2.0.7994. No code change was needed for the new build: all 20 plugins compile, the test server starts cleanly and every plugin initialises. Rust removed `ItemCraftTask.cancelled`; CraftingController 2.1.8 no longer uses it.
+- **Background data writes retry when the file is briefly locked.** A production server logged `RogueRust could not write data file ... schedule.json (The process cannot access the file because it is being used by another process)` once, when antivirus, a backup job or a panel sync held the file open during `File.Replace`, and that save was lost. Background writes now retry up to 3 more times after 20, 80 and 180 ms. Saves made on the game thread do not retry, so they never sleep. A missing file or folder still fails straight away.
+- **Paired plugins:** AdminMenu 2.5.16, CraftingController 2.1.8.
+- **Tests:** 160.
+
 ## 4.4.80 — Fewer false growth warnings, Discord mention guard
 
 - **Memory and thread growth compare lowest readings.** Rust's collector runs rarely (7 times in 2.5 hours on a test server), so the managed-memory reading rises and falls in a sawtooth and a single reading before a collection looked like growth. `roguerust.performance` now compares the lowest reading of the first and of the most recent hour of settled samples (settled = 10 minutes after `OnServerInitialized`). Warns at +256 MiB or +50 threads, and only once there are two full hours of samples.
