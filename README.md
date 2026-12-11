@@ -1,4 +1,4 @@
-# RogueRust 4.4.81
+# RogueRust 4.4.82
 
 **Shared extension for Rust servers running Oxide or Carbon, on Windows or Linux** · created by RogueAssassin
 
@@ -14,11 +14,15 @@ Plugin catalogue and documentation: **[plugins.roguegaming.com.au](https://plugi
    - **Carbon:** `carbon/extensions/`
    The same DLL and folders are used on Windows and Linux.
 3. Restart the server. Extensions only load at startup.
-4. Install the plugins you want from the [plugin repository](https://github.com/RogueAssassin/RogueRust-Plugins). The current plugins need **RogueRust 4.4.75 or newer**; 4.4.81 is recommended.
+4. Install the plugins you want from the [plugin repository](https://github.com/RogueAssassin/RogueRust-Plugins). The current plugins need **RogueRust 4.4.75 or newer**; 4.4.82 is recommended.
 
 To check the download, each release includes `SHA256SUMS.txt` and a signed `RogueRust.manifest.json`.
 
-## What's new in 4.4.81
+## What's new in 4.4.82
+
+- **Built for the 9 December Rust build and Oxide.Rust 2.0.8024.** All 20 plugins compile against it with no errors or warnings, and a test server runs it with every plugin loaded.
+
+## 4.4.81
 
 - **Built for the 4 December Rust build and Oxide.Rust 2.0.7994.** All 20 plugins compile against it, and a test server starts cleanly with every plugin loaded.
 - **A locked data file no longer loses a save.** If antivirus, a backup job or a panel sync has a data file open at the moment RogueRust saves it in the background, the save is retried up to three more times over about 0.3 seconds instead of being dropped with a could not write data file error.
