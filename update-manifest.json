@@ -1,10 +1,10 @@
 ﻿{
     "Product":  "RogueRust.ProtectedCore",
-    "Version":  "4.4.81",
+    "Version":  "4.4.82",
     "Channel":  0,
-    "PublishedUtc":  "2026-12-04T21:49:12Z",
-    "DownloadUrl":  "https://github.com/RogueAssassin/Oxide.Ext.RogueRust/releases/download/v4.4.81/Oxide.Ext.RogueRust.dll",
-    "Sha256":  "c834430d963346fe91ddcd7b026af43f6fff567ba36141e3e59507d1b32be1d4",
+    "PublishedUtc":  "2026-12-11T21:32:09Z",
+    "DownloadUrl":  "https://github.com/RogueAssassin/Oxide.Ext.RogueRust/releases/download/v4.4.82/Oxide.Ext.RogueRust.dll",
+    "Sha256":  "48ffe70b8ca59670bc4fa4e960f993cf3989e030166ea69502d62d68242c4f00",
     "Signature":  "",
     "KeyId":  "",
     "MinimumApiLevel":  8
