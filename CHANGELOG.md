@@ -1,3 +1,9 @@
+## 4.4.82 — 9 December Rust build and Oxide.Rust 2.0.8024
+
+- **References refreshed** from the 9 December Rust build (release 131693) and Oxide.Rust 2.0.8024, the latest Oxide release. No code change was needed: the DLL builds against them, all 20 plugins compile with no errors or warnings, and a test server started on the build with every plugin loaded and no plugin errors.
+- **Paired plugin:** RandoSpawns 2.1.9 no longer rewrites its spawn cache on every unload when nothing changed.
+- **Tests:** 160.
+
 ## 4.4.81 — Latest Rust and Oxide, safer data writes
 
 - **References refreshed** from the 4 December Rust build (protocol 2637.291.1) and Oxide.Rust 2.0.7994. No code change was needed for the new build: all 20 plugins compile, the test server starts cleanly and every plugin initialises. Rust removed `ItemCraftTask.cancelled`; CraftingController 2.1.8 no longer uses it.
