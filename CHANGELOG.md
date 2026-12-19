@@ -1,3 +1,10 @@
+## 4.4.83 — Rust protocol 2638 building colours, Windows menu quit
+
+- **References refreshed** from the 18 December Rust build (protocol 2638.291.1).
+- **Building skins compile and apply again.** Rust replaced `BuildingBlock.customColour` with `colorId` and now takes a player, not a colour, when changing grade and skin. The building service sets an explicit colour afterwards and has a new `Apply` overload that takes the player whose colour choice to use. BuildingManager 1.2.5 needs this release.
+- **Windows tooling:** `Q` in the `RogueRust-Windows.cmd` menu now closes it. It only left the inner `switch`, so the menu redrew.
+- **Paired plugin:** BuildingManager 1.2.5, which also restores a block's previous colour on undo.
+
 ## 4.4.82 — 9 December Rust build and Oxide.Rust 2.0.8024
 
 - **References refreshed** from the 9 December Rust build (release 131693) and Oxide.Rust 2.0.8024, the latest Oxide release. No code change was needed: the DLL builds against them, all 20 plugins compile with no errors or warnings, and a test server started on the build with every plugin loaded and no plugin errors.
