@@ -1,4 +1,4 @@
-# RogueRust 4.4.83 features
+# RogueRust 4.4.84 features
 
 RogueRust is a shared extension: on its own it adds console diagnostics and automatic updates, but no gameplay. The features below are services that RogueRust plugins use, so each plugin doesn't carry its own copy. For what each plugin does in game, see the [plugin catalogue](https://plugins.roguegaming.com.au).
 
@@ -47,6 +47,8 @@ It runs on Oxide and on Carbon, through Carbon's Oxide compatibility. It doesn't
 - Power-pole discovery and state for GridPower. The streetlight cache is tied to the map seed, so a wipe to a new seed rebuilds it (4.4.74).
 
 ## Permissions
+
+- Default plugin permissions are granted on both Oxide and Carbon, and a grant that fails is tried again at the next load (4.4.84).
 
 - Plugins declare a default level for each permission. The first time a plugin loads, player permissions go to Oxide's `default` group and admin permissions to the `admin` group (4.4.75).
 - Each permission is granted once and recorded in `oxide/data/RogueRust/permission_defaults.json`, so a permission you revoke stays revoked. Set `Auto Grant Default Permissions` to `false` there to turn it off.

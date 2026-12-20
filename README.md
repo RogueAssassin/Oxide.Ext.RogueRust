@@ -1,4 +1,4 @@
-# RogueRust 4.4.83
+# RogueRust 4.4.84
 
 **Shared extension for Rust servers running Oxide or Carbon, on Windows or Linux** · created by RogueAssassin
 
@@ -14,11 +14,15 @@ Plugin catalogue and documentation: **[plugins.roguegaming.com.au](https://plugi
    - **Carbon:** `carbon/extensions/`
    The same DLL and folders are used on Windows and Linux.
 3. Restart the server. Extensions only load at startup.
-4. Install the plugins you want from the [plugin repository](https://github.com/RogueAssassin/RogueRust-Plugins). The current plugins need **RogueRust 4.4.75 or newer**; 4.4.83 is recommended, and BuildingManager 1.2.5 requires it.
+4. Install the plugins you want from the [plugin repository](https://github.com/RogueAssassin/RogueRust-Plugins). The current plugins need **RogueRust 4.4.75 or newer**; 4.4.84 is recommended. BuildingManager 1.2.5 or newer and DeployableRecycler need 4.4.83 or newer.
 
 To check the download, each release includes `SHA256SUMS.txt` and a signed `RogueRust.manifest.json`.
 
-## What's new in 4.4.83
+## What's new in 4.4.84
+
+- **Carbon now grants default plugin permissions.** It failed with `Method not found`, so no group received anything. Permissions stuck that way are retried once on the next start. A permission you had removed from every group would be granted once more.
+
+## 4.4.83
 
 - **Built for the 18 December Rust build (protocol 2638.291.1).** All 20 plugins compile against it with no errors or warnings.
 - **Base upgrades and skins work again.** Rust changed how building block colours are set. BuildingManager 1.2.5 needs this release, and undo now restores the previous colour.
