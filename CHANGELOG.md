@@ -1,3 +1,8 @@
+## 4.4.84 — Default permissions on Carbon
+
+- **Carbon now grants default plugin permissions.** Carbon's `GrantGroupPermission` returns `bool` where Oxide's returns nothing, so the call failed with `Method not found` and no group received anything. The method is now looked up on the running server.
+- **A failed grant is retried** at the next load instead of being recorded as done. On Carbon, the permissions already recorded that way are retried once; any already held by a group are left as they are. A permission you had removed from every group would be granted once more.
+
 ## 4.4.83 — Rust protocol 2638 building colours, Windows menu quit
 
 - **References refreshed** from the 18 December Rust build (protocol 2638.291.1).
