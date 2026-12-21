@@ -1,3 +1,9 @@
+## 4.4.85 — Lock service for auto lock and team access
+
+- **New `Locks` service** (`IRogueLockService`): `AreAllies` (same Rust team or clan), `TryPlaceCodeLock`, and `ScheduleClose`/`CancelClose` for doors. One shared one-second job closes every waiting door and stops when none are waiting.
+- **Paired plugin:** Locker 1.0.0 (auto lock, auto close, team and clan access, settings panel).
+- **Tests:** 165 (adds the delay queue).
+
 ## 4.4.84 — Default permissions on Carbon
 
 - **Carbon now grants default plugin permissions.** Carbon's `GrantGroupPermission` returns `bool` where Oxide's returns nothing, so the call failed with `Method not found` and no group received anything. The method is now looked up on the running server.
