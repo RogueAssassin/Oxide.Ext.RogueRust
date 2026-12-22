@@ -1,3 +1,13 @@
+## 4.4.86 — Street lights on the right map, shared map id
+
+- **The street light cache follows the map version.** It was keyed on size and seed only, so a server keeping one seed across Rust updates reused last month's pole positions on the new map (100 of 102 lights were misplaced on the test server). The key is now `size_seed_vNNN`, read from the game's map file name at run time (`Rust.Protocol.save` is a constant and would be baked in at build time).
+- **Lights are checked against real poles.** Every fixture needs a native power-pole access point within 6 m. A cache where fewer than 90% pass is rebuilt from the live scene; a fresh scan with at least half on poles has the strays dropped; a scan where most fail keeps everything and warns, so a wrong assumption cannot switch the lights off. The scene scan also ignores prefab assets that are not in a loaded scene. The result is in `rrgrid.status` as `Audit=` and in the log.
+- **New `AuditStreetlights`** (`IRogueGridPowerService`): a dry-run scan that lists lamps with no pole and changes nothing. Paired plugin command: `rrgrid.audit`.
+- **New `World.MapId`** (`IRogueWorldService`): size, seed and map version, for keying per-map caches.
+- **Superseded reference files are deleted** when a newer version of the same size and seed is saved.
+- **Paired plugins:** GridPower 2.1.0 (`rrgrid.audit`) and RandoSpawns 2.1.10 (spawn cache keyed on `MapId`; an older cache is regenerated once).
+- **Tests:** 181 (map version, audit decision, superseded files).
+
 ## 4.4.85 — Lock service for auto lock and team access
 
 - **New `Locks` service** (`IRogueLockService`): `AreAllies` (same Rust team or clan), `TryPlaceCodeLock`, and `ScheduleClose`/`CancelClose` for doors. One shared one-second job closes every waiting door and stops when none are waiting.
