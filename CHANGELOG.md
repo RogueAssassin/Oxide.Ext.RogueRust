@@ -1,3 +1,10 @@
+## 4.4.88 — Unload cleanup
+
+- **Queued commands are cancelled when their plugin unloads.** `RogueCommandQueueService.ClearOwner` used to remove only the job records, so a job still waiting in the queue, or the one running, kept executing the unloaded plugin's steps and kept that plugin in memory. It now also takes the owner's jobs out of the pending queue and stops the active one, and the plugin-unload cleanup calls it.
+- **Skins registered through the skin catalogue are released when their plugin unloads.** Before, only a plugin's own refresh removed them.
+- **Tests:** 381.
+- **Paired plugin:** Locker 1.3.1 (the guest list scan asks the team and clan question once per owner and player in each pass).
+
 ## 4.4.87 — Structure planner and builder
 
 - **New `Structures` service** (`IRogueStructureService`): `Shapes`, `FindShape`, `Plan(StructureRequest, out problem)` and `Build(plan, StructureBuildOptions)`. Plans come from a pure planner (`RogueStructurePlanner`, `RogueStructureShapes`) with no Unity types; the service measures prefab bounds for item setbacks and reads the trap muzzle direction, then builds a few pieces per tick with entity and completion callbacks and cancellation. Nothing built is written to the save file.
