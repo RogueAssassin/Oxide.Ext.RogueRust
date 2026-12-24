@@ -1,3 +1,12 @@
+## 4.4.89 — Ten more layouts, guarded doors
+
+- **Ten new structure layouts** (20 in all): U-shape, Windmill, Wedge, Cloister, S-shape, Four towers, Long hall, Hook, C-shape and Comb. Each works at reach 1-4 and room depth 2-4 with the core enclosed and a way in to every room; at the smallest size some shrink towards a plain square.
+- **Turrets are placed with thought.** Half of a structure's turrets are now indoor guards that stand against the wall facing a doorway, out of sight until the door is open. The rest are roof sentries: the first watches the entrance and each next one is as far from the others as it can be, so two never share a roof and the approaches overlap. Before, they went on the outer rooms in a random order and could bunch up.
+- **Decoy doors.** `StructureRequest.Decoys` (0-4) adds doors into side rooms that are not on the way to the core; each has a trap facing the door and a box (`StructureTier.Decoy`). They never change the one way in.
+- **Tougher doors deeper in.** Doors between the entrance and the core door are `StructureTier.Middle`, built from the new `StructureBuildOptions.MiddleDoor` (empty uses `OuterDoor`).
+- **Tests:** 552, including every layout and turret count, sentry spacing, and a speed check (2,000 of the largest plans in a few seconds, under 5 ms each).
+- **Paired plugin:** RaidBases 1.6.0 (loot counter, breach-cost refund, new layout weights).
+
 ## 4.4.88 — Unload cleanup
 
 - **Queued commands are cancelled when their plugin unloads.** `RogueCommandQueueService.ClearOwner` used to remove only the job records, so a job still waiting in the queue, or the one running, kept executing the unloaded plugin's steps and kept that plugin in memory. It now also takes the owner's jobs out of the pending queue and stops the active one, and the plugin-unload cleanup calls it.
