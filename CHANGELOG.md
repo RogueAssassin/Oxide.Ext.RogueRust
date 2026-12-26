@@ -1,3 +1,9 @@
+## 4.4.92 — Load and unload lines
+
+- Every RogueRust plugin writes the same line when it is loaded and another when it is unloaded, naming the config, data and language files it has. Plugins no longer write their own.
+- **The game's newer scientists leave no corpse.** Killing a heavy one with explosives could disconnect every player nearby with "Bone arrays are different sizes". They now play their death animation and are removed, so they drop no loot.
+- `Rogue.Npcs.Kinds` tells a plugin what each NPC in a squad is.
+
 ## 4.4.91 — NPC squads
 
 - **New `Rogue.Npcs` service** for squads of the game's newer scientists. A plugin describes a squad once; it appears when a player is near, is put away when nobody is, and strays are sent back to their places. Dormant squads wait to be woken.
