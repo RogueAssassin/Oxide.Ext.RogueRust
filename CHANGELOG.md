@@ -1,3 +1,9 @@
+## 4.4.91 — NPC squads
+
+- **New `Rogue.Npcs` service** for squads of the game's newer scientists. A plugin describes a squad once; it appears when a player is near, is put away when nobody is, and strays are sent back to their places. Dormant squads wait to be woken.
+- `RefreshNavigation` has the game rebuild its navigation around something just built.
+- One server-wide limit (40 by default), spawning spread over several seconds, and a plugin's NPCs removed when it unloads.
+
 ## 4.4.90 — Steps to the front door
 
 - **Raid base entrances get foundation steps** wherever the doorstep is more than 0.25 m above the ground. Before, nothing was added: the stair piece the builder looked for is not in the current game, and doorsteps up to 0.9 m were left as a jump.
