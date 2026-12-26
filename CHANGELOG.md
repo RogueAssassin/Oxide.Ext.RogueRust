@@ -1,3 +1,8 @@
+## 4.4.90 — Steps to the front door
+
+- **Raid base entrances get foundation steps** wherever the doorstep is more than 0.25 m above the ground. Before, nothing was added: the stair piece the builder looked for is not in the current game, and doorsteps up to 0.9 m were left as a jump.
+- `StructureRequest.StepUp` now defaults to 0.25 m and `MaxStairHeight` to 1.5 m.
+
 ## 4.4.89 — Ten more layouts, guarded doors
 
 - **Ten new structure layouts** (20 in all): U-shape, Windmill, Wedge, Cloister, S-shape, Four towers, Long hall, Hook, C-shape and Comb. Each works at reach 1-4 and room depth 2-4 with the core enclosed and a way in to every room; at the smallest size some shrink towards a plain square.
