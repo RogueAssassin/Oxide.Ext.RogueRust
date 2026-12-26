@@ -1,3 +1,191 @@
+## 4.4.94 — Moving cores and upper floors
+
+- Structures can put the core in a different enclosed cell each time, without fewer doors on the way in, and flip the floor plan.
+- The core can be on any of four storeys, walled in by the rooms around it and reached up locked ladder hatches.
+- About half the shotgun traps face a plain wall instead of a doorway, outer walls first and some upstairs, so blowing a way in can meet one.
+- No shotgun trap stands in or beside the room of another on the same storey.
+- Structures can be up to four storeys. Roof turrets are never higher than the second storey, so they can be shot from the ground.
+
+## 4.4.93 — Scientist loot backpacks
+
+- A newer scientist that dies now drops its loot in a backpack where it fell. It is the same loot its corpse held, so nothing is lost by there being no corpse.
+
+## 4.4.92 — Load and unload lines
+
+- Every RogueRust plugin writes the same line when it is loaded and another when it is unloaded, naming the config, data and language files it has. Plugins no longer write their own.
+- **The game's newer scientists leave no corpse.** Killing a heavy one with explosives could disconnect every player nearby with "Bone arrays are different sizes". They now play their death animation and are removed, so they drop no loot.
+- `Rogue.Npcs.Kinds` tells a plugin what each NPC in a squad is.
+
+## 4.4.91 — NPC squads
+
+- **New `Rogue.Npcs` service** for squads of the game's newer scientists. A plugin describes a squad once; it appears when a player is near, is put away when nobody is, and strays are sent back to their places. Dormant squads wait to be woken.
+- `RefreshNavigation` has the game rebuild its navigation around something just built.
+- One server-wide limit (40 by default), spawning spread over several seconds, and a plugin's NPCs removed when it unloads.
+
+## 4.4.90 — Steps to the front door
+
+- **Raid base entrances get foundation steps** wherever the doorstep is more than 0.25 m above the ground. Before, nothing was added: the stair piece the builder looked for is not in the current game, and doorsteps up to 0.9 m were left as a jump.
+- `StructureRequest.StepUp` now defaults to 0.25 m and `MaxStairHeight` to 1.5 m.
+
+## 4.4.89 — Ten more layouts, guarded doors
+
+- **Ten new structure layouts** (20 in all): U-shape, Windmill, Wedge, Cloister, S-shape, Four towers, Long hall, Hook, C-shape and Comb. Each works at reach 1-4 and room depth 2-4 with the core enclosed and a way in to every room; at the smallest size some shrink towards a plain square.
+- **Turrets are placed with thought.** Half of a structure's turrets are now indoor guards that stand against the wall facing a doorway, out of sight until the door is open. The rest are roof sentries: the first watches the entrance and each next one is as far from the others as it can be, so two never share a roof and the approaches overlap. Before, they went on the outer rooms in a random order and could bunch up.
+- **Decoy doors.** `StructureRequest.Decoys` (0-4) adds doors into side rooms that are not on the way to the core; each has a trap facing the door and a box (`StructureTier.Decoy`). They never change the one way in.
+- **Tougher doors deeper in.** Doors between the entrance and the core door are `StructureTier.Middle`, built from the new `StructureBuildOptions.MiddleDoor` (empty uses `OuterDoor`).
+- **Tests:** 552, including every layout and turret count, sentry spacing, and a speed check (2,000 of the largest plans in a few seconds, under 5 ms each).
+- **Paired plugin:** RaidBases 1.6.0 (loot counter, breach-cost refund, new layout weights).
+
+## 4.4.88 — Unload cleanup
+
+- **Queued commands are cancelled when their plugin unloads.** `RogueCommandQueueService.ClearOwner` used to remove only the job records, so a job still waiting in the queue, or the one running, kept executing the unloaded plugin's steps and kept that plugin in memory. It now also takes the owner's jobs out of the pending queue and stops the active one, and the plugin-unload cleanup calls it.
+- **Skins registered through the skin catalogue are released when their plugin unloads.** Before, only a plugin's own refresh removed them.
+- **Tests:** 381.
+- **Paired plugin:** Locker 1.3.1 (the guest list scan asks the team and clan question once per owner and player in each pass).
+
+## 4.4.87 — Structure planner and builder
+
+- **New `Structures` service** (`IRogueStructureService`): `Shapes`, `FindShape`, `Plan(StructureRequest, out problem)` and `Build(plan, StructureBuildOptions)`. Plans come from a pure planner (`RogueStructurePlanner`, `RogueStructureShapes`) with no Unity types; the service measures prefab bounds for item setbacks and reads the trap muzzle direction, then builds a few pieces per tick with entity and completion callbacks and cancellation. Nothing built is written to the save file.
+- **Shapes:** Square ring, Cross, Fat cross, L-shape, T-shape, H-shape, Octagon, Diamond, Diagonal, Courtyard at reach 1-4 (3x3 to 9x9), room depth 2-4. The core is enclosed, one door leads in from outside, rooms off the path are sealed, and the core can always be reached from outside.
+- **Multi-level and terraced structures.** `StructureRequest.Storeys` (1-3) adds sealed upper storeys over some rooms, never the core, with their own walls, floors, boxes (`UpperBoxes`) and roof turrets. `StructureRequest.Elevation` with `TerraceStep` follows sloping ground: cells are grouped by height into rooms, doors only join rooms at the same height, the walls between rooms at different heights are built from both sides, and the plan is refused (with the reason) when the steps would cut the core off. `StructurePlan.Storeys` and `Terraces` report what was built.
+- **Entrances and stairs.** `StructureRequest.Ground` lets the planner measure the drop from each doorstep to the ground outside: the way in goes where the drop is smallest, a `Stairs` piece is added outside it when the drop is more than `StepUp` (0.9 m), and entrances higher than `MaxStairHeight` (3 m) are never used, so a base on a cliff edge is turned away or faces the other way. The stair prefab is found by name in the game manifest; if there is none, only low doorsteps are used.
+- **Checks.** `TryVerify` rejects a plan whose floors would have terrain through them or whose items would stand under the ground, and every build counts anything that still ended up below the terrain (`StructureBuild.Buried`) and logs it. The default `TerraceHeight` is 3.5 m.
+- **Site finder** (`TryFindSite`, `TrySurvey`, `StructureSiteRequest`, `StructureSite`): picks a place using the world, terrain and topology services and physics (water, roads, rivers, cliffs, monuments, rocks, trees, no-build zones, distance from players and bases) and works out the terraces for sloping ground. Physics is called by name because the SDK does not reference that Unity module.
+- **Loot service extended (`Loot`):** the built-in loot tables (levels 1-4 in eleven kinds, Prize and Boom) now ship in the extension. `Fill`, `Roll`, `Stock` and `Give` stock boxes from them with optional replacement tables, a shared blocklist (`Block`, `Unblock`, `IsBlocked`; SAM sites and their rockets start blocked) and per-plan blocklists that accept `*` patterns such as `ammo.rocket.*`. RogueRustSkins is asked for skins when it is loaded. `ChooseWeighted` is unchanged.
+- **Paired plugin:** RaidBases 1.5.0.
+- **UI item pictures** (`ItemIcon`) no longer write `"skinid":0`. The game client fails to build a picture that carries it and disconnects the player, so, like Oxide's own UI, it is left out unless a skin is set.
+- **Tests:** 379.
+## 4.4.86 — Street lights on the right map, shared map id
+
+- **The street light cache follows the map version.** It was keyed on size and seed only, so a server keeping one seed across Rust updates reused last month's pole positions on the new map (100 of 102 lights were misplaced on the test server). The key is now `size_seed_vNNN`, read from the game's map file name at run time (`Rust.Protocol.save` is a constant and would be baked in at build time).
+- **Lights are checked against real poles.** Every fixture needs a native power-pole access point within 6 m. A cache where fewer than 90% pass is rebuilt from the live scene; a fresh scan with at least half on poles has the strays dropped; a scan where most fail keeps everything and warns, so a wrong assumption cannot switch the lights off. The scene scan also ignores prefab assets that are not in a loaded scene. The result is in `rrgrid.status` as `Audit=` and in the log.
+- **New `AuditStreetlights`** (`IRogueGridPowerService`): a dry-run scan that lists lamps with no pole and changes nothing. Paired plugin command: `rrgrid.audit`.
+- **New `World.MapId`** (`IRogueWorldService`): size, seed and map version, for keying per-map caches.
+- **Superseded reference files are deleted** when a newer version of the same size and seed is saved.
+- **Paired plugins:** GridPower 2.1.0 (`rrgrid.audit`) and RandoSpawns 2.1.10 (spawn cache keyed on `MapId`; an older cache is regenerated once).
+- **Tests:** 181 (map version, audit decision, superseded files).
+
+## 4.4.85 — Lock service for auto lock and team access
+
+- **New `Locks` service** (`IRogueLockService`): `AreAllies` (same Rust team or clan), `TryPlaceCodeLock`, and `ScheduleClose`/`CancelClose` for doors. One shared one-second job closes every waiting door and stops when none are waiting.
+- **Paired plugin:** Locker 1.0.0 (auto lock, auto close, team and clan access, settings panel).
+- **Tests:** 165 (adds the delay queue).
+
+## 4.4.84 — Default permissions on Carbon
+
+- **Carbon now grants default plugin permissions.** Carbon's `GrantGroupPermission` returns `bool` where Oxide's returns nothing, so the call failed with `Method not found` and no group received anything. The method is now looked up on the running server.
+- **A failed grant is retried** at the next load instead of being recorded as done. On Carbon, the permissions already recorded that way are retried once; any already held by a group are left as they are. A permission you had removed from every group would be granted once more.
+
+## 4.4.83 — Rust protocol 2638 building colours, Windows menu quit
+
+- **References refreshed** from the 18 December Rust build (protocol 2638.291.1).
+- **Building skins compile and apply again.** Rust replaced `BuildingBlock.customColour` with `colorId` and now takes a player, not a colour, when changing grade and skin. The building service sets an explicit colour afterwards and has a new `Apply` overload that takes the player whose colour choice to use. BuildingManager 1.2.5 needs this release.
+- **Windows tooling:** `Q` in the `RogueRust-Windows.cmd` menu now closes it. It only left the inner `switch`, so the menu redrew.
+- **Paired plugin:** BuildingManager 1.2.5, which also restores a block's previous colour on undo.
+
+## 4.4.82 — 9 December Rust build and Oxide.Rust 2.0.8024
+
+- **References refreshed** from the 9 December Rust build (release 131693) and Oxide.Rust 2.0.8024, the latest Oxide release. No code change was needed: the DLL builds against them, all 20 plugins compile with no errors or warnings, and a test server started on the build with every plugin loaded and no plugin errors.
+- **Paired plugin:** RandoSpawns 2.1.9 no longer rewrites its spawn cache on every unload when nothing changed.
+- **Tests:** 160.
+
+## 4.4.81 — Latest Rust and Oxide, safer data writes
+
+- **References refreshed** from the 4 December Rust build (protocol 2637.291.1) and Oxide.Rust 2.0.7994. No code change was needed for the new build: all 20 plugins compile, the test server starts cleanly and every plugin initialises. Rust removed `ItemCraftTask.cancelled`; CraftingController 2.1.8 no longer uses it.
+- **Background data writes retry when the file is briefly locked.** A production server logged `RogueRust could not write data file ... schedule.json (The process cannot access the file because it is being used by another process)` once, when antivirus, a backup job or a panel sync held the file open during `File.Replace`, and that save was lost. Background writes now retry up to 3 more times after 20, 80 and 180 ms. Saves made on the game thread do not retry, so they never sleep. A missing file or folder still fails straight away.
+- **Paired plugins:** AdminMenu 2.5.16, CraftingController 2.1.8.
+- **Tests:** 160.
+
+## 4.4.80 — Fewer false growth warnings, Discord mention guard
+
+- **Memory and thread growth compare lowest readings.** Rust's collector runs rarely (7 times in 2.5 hours on a test server), so the managed-memory reading rises and falls in a sawtooth and a single reading before a collection looked like growth. `roguerust.performance` now compares the lowest reading of the first and of the most recent hour of settled samples (settled = 10 minutes after `OnServerInitialized`). Warns at +256 MiB or +50 threads, and only once there are two full hours of samples.
+- **Discord webhooks carry `allowed_mentions` with nothing allowed,** so `@everyone`, `@here` and role mentions in player names or messages are shown as text and never ping.
+- **Paired plugins:** EventDirector 1.4.7 (the Cargo Ship spawn is split over two ticks and timed as `cargo-create` and `cargo-spawn`), FuelStackOptimizer 2.1.9 and HeliCrash 1.0.9.
+- **Tests:** 160.
+
+## 4.4.79 — Latest Rust and Oxide, SQLite check
+
+- **References refreshed** from the server after the November 18 Rust hotfix #3 (protocol 2636.290.1) and Oxide.Rust 2.0.7912. The Oxide patch only moved injection points in three game methods (including the projectile attack handler behind `OnPlayerAttack`) and added `CanBeSplashed`; RogueRust and the plugins use none of them. Checked: 155 unit tests, the public API check, and all 20 plugins compiling against the new files.
+- **SQLite library check.** RogueRust loads the server's own `sqlite3` library by name. If it can't be loaded, for example on a new Linux install, RogueRust now logs one warning at startup, and `roguerust.database` shows `SQLite library: version X loaded` or the reason it is not available.
+- **`roguerust.database` is also written to `RustDedicated.log`,** like `performance` and `status`.
+- **Tests:** 155.
+
+## 4.4.78 — Windows and Linux
+
+- **Tested on Windows and Linux.** CI now runs the unit tests on Ubuntu as well as Windows, and a release is only published when both pass. The same `Oxide.Ext.RogueRust.dll` runs on both systems.
+- **Portable update signature check.** The updater verified the release manifest with `RSACryptoServiceProvider`, which modern .NET supports only on Windows; the first Linux test run caught it. It now uses `RSA.Create` with the same PKCS#1 v1.5 SHA-256 format the release is signed with. Checked against the real signed 4.4.77 manifest.
+- **No false growth warnings after a restart.** The memory and thread growth warnings compared against the sample taken when RogueRust loaded, before Rust had loaded the map, so a normal start reported growth (76 to 152 threads, about 1.4 GiB of heap). They now compare against the first sample taken 10 minutes after `OnServerInitialized`.
+- **Tests:** 154.
+
+## 4.4.77 — Thread count without the main-thread hitch
+
+- **Stability samples no longer stall the server.** 4.4.76 counted threads with a Windows snapshot of every thread on the machine. On a host running thousands of threads that took over 100 ms, and the stability sample runs on the main thread every 5 minutes (the first sample after start took 127 ms). RogueRust now walks only its own process's threads, which takes about 1 ms. Memory counters were already cheap and are unchanged.
+- **Paired plugin:** CustomPlayerMessages 3.1.9. The first join after a load still took about 23 ms in 3.1.8. The cost was Oxide's chat formatter, which `Server.Broadcast` runs on every message and which builds its tables the first time it is used. The plugin now runs the formatter once while it loads.
+- **Tests:** 150 (thread count matches the OS, a read costs under 10 ms).
+
+## 4.4.76 — Real process numbers in the performance report
+
+- **`roguerust.performance` and `roguerust.soak`:** working set, private memory and thread count now show real values. On the Rust server's Mono runtime, .NET's `Process` returns 0 for all three, so RogueRust reads them from the operating system: Windows memory counters and its thread list, or `/proc/self/status` on Linux. A value that still cannot be read shows as `unavailable` instead of `0.0 MiB`.
+- **Uptime and durations** show whole seconds (`0:24:02`, or `2d 03:04:05`) instead of `00:24:02.9024148`.
+- **Soak GC line:** shows one collection count when gen0, gen1 and gen2 are equal, as `roguerust.performance` has since 4.4.73, because Unity's collector is not generational.
+- **Slow scheduler runs:** when the scheduler has slow runs, the report names the scheduled job with the slowest run, with its owner and run counts.
+- **Thread warning:** Rust itself runs well over 100 threads, so the fixed 100-thread warning would have fired on every server now that the count is real. It now warns only when the count rises by 50 or more across at least 30 minutes of samples.
+- **Paired plugins:** CustomPlayerMessages 3.1.8 (the first join after a load no longer takes about 20 ms), AdminMenu 2.5.15 (vanish audit and help text say "vanish" instead of the old module name).
+- **Tests:** 148 (OS process values, `/proc/self/status` parsing, `unavailable` display, duration format).
+
+## 4.4.75 — Default permissions by level
+
+- **Permission levels:** `[RoguePermission]` takes a default level: `[RoguePermission(Default = RoguePermissionLevel.Player)]` or `RoguePermissionLevel.Admin`. Without one it stays `None`, which registers the permission and grants it to nobody, as before.
+  - **Player:** granted to Oxide's `default` group (every player) and the `admin` group.
+  - **Admin:** granted to the `admin` group.
+- **Granted once:** each permission is granted the first time RogueRust registers it, then recorded in `oxide/data/RogueRust/permission_defaults.json` and never granted again. A permission you revoke stays revoked through reloads and updates. A permission you had already granted to any group is left as you set it and only recorded. A group that does not exist is skipped.
+- **Off switch:** set `Auto Grant Default Permissions` to `false` in that file. Each plugin load logs the permissions it granted, in one line.
+- **Paired plugins:** every plugin with permissions declares its levels and needs 4.4.75. Players get: Furnace Splitter, normal removal, Skins basic skinning (`use`, `items`, `craft`, `inventory`, `container`), Building Manager menu, skins and wallpaper, crate reports, and death notices. Everything administrative goes to the admin group, including `roguerustserverrestarter.use`. Opt-outs and rule bypasses are never granted automatically: the DeathNotes `cantsee`, `suppress` and `seeteamonly`, `customplayermessages.hidden`, `buildingmanager.nocost`, `removaltool.override` and `skins.bypassauth`. AdminMenu 2.5.14 and ServerRestarter 2.1.8 stop re-granting their permissions to the admin group on every load.
+- **Tests:** 143 (levels, grant once, existing grants and the switch, the record surviving a restart, missing groups).
+
+## 4.4.74 — Fewer disk flushes and smaller UI payloads
+
+- **Data saves:** a save is skipped when the file already holds exactly that content. Plugins save their data on every unload and most of those saves change nothing, but each one still wrote the file and flushed it to disk on the main thread (FurnaceSplitter's unload took about 300 ms). A file edited or replaced outside RogueRust is still overwritten as before; the check compares a content hash and the file's last-write time.
+- **UI:** newly created elements leave out zero offsets, as Oxide's own CUI helper does, which saves about 36 bytes per element (around 13% of a full AdminMenu item page). Updates still send every field. Opening or redrawing a panel no longer serializes every element a second time to fingerprint it; the fingerprints are hashed from the document JSON that was already built.
+- **World events:** the spawn and kill hooks look up each entity class's event type once and cache it, instead of running six type tests for every entity spawned or killed on the server.
+- **GridPower:** the streetlight cache is tied to the map seed (or the custom map), not only its size. A wipe to a new seed at the same size now rebuilds the cache instead of reusing the previous map's streetlight positions. The first start on 4.4.74 rebuilds the cache once.
+- **Paired plugins:** AdminMenu 2.5.13 (vanish rebuilt on Rust's native admin invisibility, with a dashboard toggle, persistence, lock access and turret protection; a favourite toggle updates only its star), GridPower 2.0.9 (ladder input hook only while a ladder is held), RemovalTool 2.0.7 (top-down bulk removal, one summary log line per bulk job).
+- **Tests:** 138 (data-save skipping, streetlight cache token, UI payload and fingerprints).
+
+## 4.4.73 — Accurate performance report
+
+- **`roguerust.performance`:** working set, private memory and thread count are read separately, so one value the Rust server's runtime cannot provide no longer zeroes the others. The GC line shows a single collection count, because Unity's collector is not generational (gen0, gen1 and gen2 were always equal).
+- **Memory warning:** managed memory is the whole server's heap, which is normally well over 1 GiB, so a fixed 512 MiB threshold warned on every server. The warning now appears only when managed memory grows by 512 MiB or more across at least 30 minutes of samples.
+- **Reports in the server log:** `roguerust.performance` and `roguerust.status` also write their report to the server log (`RustDedicated.log`). Rust does not log console replies, and some RCON tools cut long ones short.
+- **Paired plugins:** Skins 2.3.9 (security fix for the browser box, retargeting and refresh), DeathNotes 2.5.9 (keeps its own copy of hit data), FurnaceSplitter 2.1.9 (move hook only while an oven is looted).
+
+## 4.4.72 — Lighter on the main thread
+
+- **Console:** `roguerust.performance`, `roguerust.status` and the other multi-line `roguerust.*` commands now show their full report. Rust's console keeps only the last reply a command sets, so only the final line used to appear. Plugin commands run from the console through RogueRust keep every reply line too.
+- **UI:** updating an open panel no longer copies the previous element fingerprints twice per update.
+- **Hot paths left unobfuscated:** the UI document and service, cooldowns, commands, world events, cache, events and the plugin hook interface skip constant and control-flow obfuscation, which re-decoded string literals on every call. Names were never renamed.
+- **GridPower:** a map with no power access points is no longer rescanned on every status or lookup call, and a pole pump that meets destroyed access points rebuilds the index at most once a second.
+- **World search:** `FindEntities` with a type filter tests each entity type's name once per search instead of once per entity.
+- **Skin catalogue:** Steam item definitions are read with members looked up once per type instead of per definition, which shortens catalogue rebuilds at boot.
+- **Paired plugins:** FuelStackOptimizer 2.1.7 (startup churn), Skins 2.3.8 (container hook only while auto skin is in use), ServerRestarter 2.1.7 (countdown jobs stop when done), DeathNotes 2.5.8 (cached victim classification).
+
+## 4.4.71 — Configs updated in place, no .bak files
+
+- **Config (plugins):** `SaveConfigIfChanged` no longer copies the old file to `<Name>.json.v<old version>.bak`. The config is updated in place: settings already in the file keep their values and settings new in the release are added. On a version change the log lists the settings that were added (`Configuration updated from X to Y; your settings were kept, 2 new settings added: …`), and a warning lists any existing setting the plugin changed or removed, for example a value corrected because it was out of range.
+- `KeepPreviousConfiguration` no longer writes a backup and is marked obsolete; it is kept so plugins built against 4.4.69 and 4.4.70 still load.
+- Existing `.bak` files are left where they are; delete them from `oxide/config` once you no longer need them.
+- The change report matches keys without regard to case, as the config loader does, and is worked out before the file is written. "Your settings were kept" appears only when no existing setting changed.
+- **Config service:** `RogueConfigurationService.Save` replaces the file without a backup name, so it no longer creates, and then deletes, a `<file>.bak` next to it. An owner's own `.bak` file with that name is no longer removed.
+- **Paired plugins:** every plugin that read its config with `JObject.ToObject` now uses the plugin's `Config.Settings` (`ObjectCreationHandling.Replace`), so lists in the file replace the defaults instead of being appended to them. AdminMenu 2.5.12 removes the duplicates earlier versions added.
+- **Paired plugin fixes:** ServerInfo 1.1.7 adds only the default commands new since your config's version, so a default entry you deleted stays deleted. ServerRestarter 2.1.6 keeps your restart time and warning lists as written, and an old-format config keeps its game tip delay. FuelStackOptimizer 2.1.6 keeps its lists as written; blanks and repeats are skipped when they are read.
+- **Tests:** 129 (config change report, including key case, null values, arrays and the shortened list).
+
+## 4.4.70 — Faster GridPower reloads
+
+- **GridPower:** the native access-point index walks the server's entity list instead of searching every Unity object (`FindObjectsByType`), Measured on the test server (93k entities): both find the same 773 access points, in 3.5 ms instead of 225 ms. `ConfigureNativeGrid` reuses an index less than 30 seconds old instead of forcing a rescan, so a GridPower reload no longer rebuilds it twice (once to restore vanilla on unload, once to apply on load). On the test server, unloading GridPower took 352 ms.
+- **Tooling:** `Test-Plugins.ps1` / menu P compile-checks plugins against the server's own references (from 4.4.69's tooling commit).
+- **Paired plugin:** RogueRustAdminMenu 2.5.11 writes only pending data on unload.
+
 ## 4.4.69 — Faster database writes, sturdier images and workshop, config saves only on change
 
 - **Config (plugins):** `RogueRustPlugin.SaveConfigIfChanged(config, serializedConfig, version)` writes a plugin's config only when its content changes, ignoring formatting and number spelling. When the stored `Version (DO NOT CHANGE)` differs, the previous file is first kept as `<Name>.json.v<old version>.bak`. `KeepPreviousConfiguration` does the same for configs kept by the RogueRust configuration service, and that service no longer rewrites a file whose text is unchanged. Every plugin now uses these, so a normal restart writes no config files.
