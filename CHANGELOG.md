@@ -1,3 +1,15 @@
+## 4.4.94 — Moving cores and upper floors
+
+- Structures can put the core in a different enclosed cell each time, without fewer doors on the way in, and flip the floor plan.
+- The core can be on any of four storeys, walled in by the rooms around it and reached up locked ladder hatches.
+- About half the shotgun traps face a plain wall instead of a doorway, outer walls first and some upstairs, so blowing a way in can meet one.
+- No shotgun trap stands in or beside the room of another on the same storey.
+- Structures can be up to four storeys. Roof turrets are never higher than the second storey, so they can be shot from the ground.
+
+## 4.4.93 — Scientist loot backpacks
+
+- A newer scientist that dies now drops its loot in a backpack where it fell. It is the same loot its corpse held, so nothing is lost by there being no corpse.
+
 ## 4.4.92 — Load and unload lines
 
 - Every RogueRust plugin writes the same line when it is loaded and another when it is unloaded, naming the config, data and language files it has. Plugins no longer write their own.
