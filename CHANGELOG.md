@@ -1,3 +1,7 @@
+## 4.4.95 — Console commands
+
+- Plugin commands marked for the console now work when typed into F1, the server console or RCON. The game turned them away as unknown before, so only chat and `roguerust.exec` worked. Each command keeps the permission it had.
+
 ## 4.4.94 — Moving cores and upper floors
 
 - Structures can put the core in a different enclosed cell each time, without fewer doors on the way in, and flip the floor plan.
