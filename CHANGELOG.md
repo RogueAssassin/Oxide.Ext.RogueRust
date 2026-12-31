@@ -1,3 +1,8 @@
+## 4.4.96 — Server metrics
+
+- The extension records server FPS, slowest frame, memory, garbage collections, entities, players, sleepers, queue, network traffic and each plugin's hook time, and keeps the last hour.
+- New command `roguerust.metrics <after>` returns them as one line of JSON, at most 300 samples a reply, for HighPop's Performance page. It is for the server console, RCON and administrators.
+
 ## 4.4.95 — Console commands
 
 - Plugin commands marked for the console now work when typed into F1, the server console or RCON. The game turned them away as unknown before, so only chat and `roguerust.exec` worked. Each command keeps the permission it had.
