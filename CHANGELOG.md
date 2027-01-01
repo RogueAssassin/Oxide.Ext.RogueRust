@@ -1,3 +1,11 @@
+## 4.4.97 — Sign pictures
+
+- New chat command `/sign`: `url <link>` for players, `file <name>` and `list` for admins, with an optional side number for two-sided signs. The picture is resized to the sign.
+- Permissions, each granted once: `roguerustsigns.url` (default group), `roguerustsigns.file` and `roguerustsigns.any` (admin group). `any` allows changing locked signs and signs in other players' building privilege.
+- Players need permission on the sign and must not be building blocked. Links to the server's own machine or network are refused, also after a redirect. Every picture placed is written to the log with who placed it.
+- `data/RogueRust/RogueRustSigns/sign_settings.json` sets the size limit (2 MB), distance, the web hosts players may use and logging. Changes need a server restart.
+- Carbon: decoding a picture failed with `IndexOutOfRangeException`, for signs and for new images in the image library. Fixed.
+
 ## 4.4.96 — Server metrics
 
 - The extension records server FPS, slowest frame, memory, garbage collections, entities, players, sleepers, queue, network traffic and each plugin's hook time, and keeps the last hour.
