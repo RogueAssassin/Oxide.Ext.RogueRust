@@ -1,4 +1,4 @@
-# RogueRust 4.4.96
+# RogueRust 4.4.97
 
 **Shared extension for Rust servers running Oxide or Carbon, on Windows or Linux** · created by RogueAssassin
 
@@ -18,7 +18,12 @@ Plugin catalogue and documentation: **[plugins.roguegaming.com.au](https://plugi
 
 To check the download, each release includes `SHA256SUMS.txt` and a signed `RogueRust.manifest.json`.
 
-## What's new in 4.4.96
+## What's new in 4.4.97
+
+- **Sign pictures.** Put pictures on signs and frames with `/sign`, from a web link or a file on the server. See [Sign pictures](#sign-pictures).
+- **Carbon image fix.** Decoding a picture failed on Carbon with `IndexOutOfRangeException`, both for signs and for new images in the image library.
+
+## 4.4.96
 
 - **Server metrics.** The extension records a performance sample every second and keeps the last hour: FPS, slowest frame, memory, garbage collections, entities, players, network traffic and time in each plugin's hooks. `roguerust.metrics <after>` returns the samples after that number, for a server manager such as HighPop.
 
@@ -60,6 +65,23 @@ RogueRust checks this repository's latest release at startup and then every 60 m
 The new version loads on the **next restart**; it is never swapped in while the server is running.
 
 The settings are in `RogueRust.Update.json`, in the Oxide/Carbon config folder. Run `roguerust.update` in the server console to check now. See [AUTO-UPDATE.md](AUTO-UPDATE.md) for details.
+
+## Sign pictures
+
+Look at a sign or picture frame from within 4 metres, then:
+
+| Command | Who (by default) | What it does |
+|---|---|---|
+| `/sign url <link> [side]` | Players and admins | Puts a picture from a web link on it |
+| `/sign file <name> [side]` | Admins | Puts a picture from the server folder on it |
+| `/sign list` | Admins | Lists the pictures in the server folder |
+
+- The link must point straight at a `.png` or `.jpg` file of 2 MB or less.
+- Server pictures go in `oxide/data/RogueRust/RogueRustSigns` (Carbon: `carbon/data/RogueRust/RogueRustSigns`).
+- `[side]` is `2` for the back of a two-sided sign.
+- Players need permission on the sign and must not be building blocked. Every picture placed is logged with who placed it.
+- Permissions: `roguerustsigns.url`, `roguerustsigns.file` and `roguerustsigns.any` (change locked signs and signs in other players' bases).
+- Settings are in `sign_settings.json` in the same folder, including which web hosts players may use. Any public host is allowed until you list some.
 
 ## Console commands
 
