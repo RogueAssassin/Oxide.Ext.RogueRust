@@ -1,4 +1,4 @@
-# RogueRust 4.4.98
+# RogueRust 4.4.99
 
 **Shared extension for Rust servers running Oxide or Carbon, on Windows or Linux** · created by RogueAssassin
 
@@ -18,9 +18,15 @@ Plugin catalogue and documentation: **[plugins.roguegaming.com.au](https://plugi
 
 To check the download, each release includes `SHA256SUMS.txt` and a signed `RogueRust.manifest.json`.
 
-## What's new in 4.4.98
+## What's new in 4.4.99
 
-- **Startup crash fixed.** 4.4.97 could make the server exit as it finished starting, over and over. Update to 4.4.98. With automatic downloads on, a server fetches it by itself and loads it on the next start; otherwise replace the DLL by hand.
+- **Fixes a crash on Linux servers**, seen a few times on 4.4.96/97: the server could stop with signal 11 while RogueRust sampled its own memory use, mostly during startup.
+- **Build protection is now stricter.** It is withheld by default from anything Unity, Oxide or Carbon can call directly (a MonoBehaviour, a plugin, or generated iterator/async code), instead of applied everywhere and excluded one class at a time as a crash turns up. That is where both this crash and 4.4.97's happened.
+- Update to 4.4.99. With automatic downloads on, a server fetches it by itself and loads it on the next start; otherwise replace the DLL by hand.
+
+## 4.4.98
+
+- **Startup crash fixed.** 4.4.97 could make the server exit as it finished starting, over and over.
 
 ## 4.4.97
 
