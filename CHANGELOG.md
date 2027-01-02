@@ -1,3 +1,9 @@
+## 4.4.99 — Stricter build protection
+
+- **Fixes a crash on Linux servers**, seen three times on 4.4.96/97: signal 11 while RogueRust sampled its own memory use, mostly during startup.
+- **Build protection is now withheld by default from a MonoBehaviour, a plugin (CSPlugin/RustPlugin) and compiler-generated iterator, async or closure code**, instead of applied to everything and excluded one class at a time as a crash is found. Those are the code Unity, Oxide and Carbon call on their own, outside the extension's own call stack, where this crash happens; protection stays on ordinary synchronous code. scripts\Test-ProtectionPolicy.ps1 checks every protected build against this rule, and against a short list of classes (RogueServerMetrics, RogueProcessInfo and five more) that the rule cannot reach by itself and carry their own exclusion instead.
+- Update from 4.4.98.
+
 ## 4.4.98 — Startup crash fix
 
 - **Fixes 4.4.97.** The released 4.4.97 could make the server exit as it finished starting, over and over. Build protection had been applied to the new sign code; it is now left out of protection like the other built-in plugins. Update from 4.4.97.
