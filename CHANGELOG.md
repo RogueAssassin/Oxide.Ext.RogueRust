@@ -1,3 +1,7 @@
+## 4.4.98 — Startup crash fix
+
+- **Fixes 4.4.97.** The released 4.4.97 could make the server exit as it finished starting, over and over. Build protection had been applied to the new sign code; it is now left out of protection like the other built-in plugins. Update from 4.4.97.
+
 ## 4.4.97 — Sign pictures
 
 - New chat command `/sign`: `url <link>` for players, `file <name>` and `list` for admins, with an optional side number for two-sided signs. The picture is resized to the sign.
