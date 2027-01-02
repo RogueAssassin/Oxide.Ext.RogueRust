@@ -1,4 +1,4 @@
-# RogueRust 4.4.97
+# RogueRust 4.4.98
 
 **Shared extension for Rust servers running Oxide or Carbon, on Windows or Linux** · created by RogueAssassin
 
@@ -18,7 +18,11 @@ Plugin catalogue and documentation: **[plugins.roguegaming.com.au](https://plugi
 
 To check the download, each release includes `SHA256SUMS.txt` and a signed `RogueRust.manifest.json`.
 
-## What's new in 4.4.97
+## What's new in 4.4.98
+
+- **Startup crash fixed.** 4.4.97 could make the server exit as it finished starting, over and over. Update to 4.4.98. With automatic downloads on, a server fetches it by itself and loads it on the next start; otherwise replace the DLL by hand.
+
+## 4.4.97
 
 - **Sign pictures.** Put pictures on signs and frames with `/sign`, from a web link or a file on the server. See [Sign pictures](#sign-pictures).
 - **Carbon image fix.** Decoding a picture failed on Carbon with `IndexOutOfRangeException`, both for signs and for new images in the image library.
