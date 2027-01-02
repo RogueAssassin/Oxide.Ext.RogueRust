@@ -1,3 +1,8 @@
+## 4.5.0 — NPC director performance
+
+- **NPC squad upkeep is faster.** `RogueNpcDirector`/`RogueNpcService` tick every second for every active squad (up to 200); both are now excluded from build protection's constants and control-flow steps, same as the scheduler that drives them, instead of paying that cost every tick for no real obfuscation benefit.
+- No crash, behaviour, or API change. Update from 4.4.99 whenever convenient.
+
 ## 4.4.99 — Stricter build protection
 
 - **Fixes a crash on Linux servers**, seen three times on 4.4.96/97: signal 11 while RogueRust sampled its own memory use, mostly during startup.
